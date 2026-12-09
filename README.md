@@ -4,11 +4,16 @@
   <p><strong>Personal Academic Workspace, Focus Studio &amp; Tasky AI Tutor</strong></p>
   <p><em>Learn · Plan · Grow</em></p>
   <p>
+    <a href="https://github.com/manthanbonde/DAYORA-Project/actions/workflows/ci.yml">
+      <img src="https://github.com/manthanbonde/DAYORA-Project/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+    </a>
+  </p>
+  <p>
     <a href="https://dayora.manthanbonde6.workers.dev">Live Production App</a> •
     <a href="https://github.com/manthanbonde/DAYORA-Project">GitHub Repository</a> •
     <a href="#table-of-contents">Table of Contents</a> •
     <a href="#screenshot-gallery">Screenshots</a> •
-    <a href="docs/Features.md">Features</a>
+    <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
 
@@ -42,7 +47,8 @@
 7. [Application Routes & API Endpoints](#7-application-routes--api-endpoints)
 8. [Local Setup & Cloudflare Deployment](#8-local-setup--cloudflare-deployment)
 9. [Testing & Known Limitations](#9-testing--known-limitations)
-10. [Documentation Index](#10-documentation-index)
+10. [Contributing, Security & Roadmap](#10-contributing-security--roadmap)
+11. [Documentation Index](#11-documentation-index)
 
 ---
 
@@ -251,7 +257,16 @@ npx wrangler deploy
 
 ---
 
-## 10. Documentation Index
+## 10. Contributing, Security & Roadmap
+
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for local environment setup, verified commands (`npm ci`, `./node_modules/.bin/tsc --noEmit`, `npm run build`, `npm run dev`), branch/commit conventions, and pull request guidelines.
+- **Security:** Please report vulnerabilities responsibly by following [SECURITY.md](SECURITY.md). Never post `.env`, `.dev.vars`, tokens, or private data in public issues.
+- **Changelog & Roadmap:** Track project milestones in [CHANGELOG.md](CHANGELOG.md) and upcoming work in [ROADMAP.md](ROADMAP.md).
+- **License:** Pending maintainer approval (no `LICENSE` file is currently present).
+
+---
+
+## 11. Documentation Index
 
 ### Architecture & Engineering Docs (`docs/`)
 - [docs/Features.md](docs/Features.md) — Complete feature inventory & module capabilities
@@ -267,3 +282,6 @@ npx wrangler deploy
 ### Visual Assets & Wireframes
 - [documentation/README.md](documentation/README.md) — Visual evidence & screenshot gallery index ([`documentation/screenshots/`](documentation/screenshots/))
 - [DAYORA Wireframe.pdf](DAYORA%20Wireframe.pdf) — Original project wireframe specification
+
+### Repository Governance
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [ROADMAP.md](ROADMAP.md)
