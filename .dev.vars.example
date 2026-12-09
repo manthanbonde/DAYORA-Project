@@ -1,0 +1,14 @@
+# Local Wrangler development variables (never commit .dev.vars)
+# Copy this file to .dev.vars and populate with your local/dev values.
+SUPABASE_URL=""
+SUPABASE_PUBLISHABLE_KEY=""
+
+# Configure at least one remote AI provider key for Tasky AI on Cloudflare Workers:
+GEMINI_API_KEY=""
+OPENAI_API_KEY=""
+OPENROUTER_API_KEY=""
+# TASKY_API_URL=""
+# TASKY_API_KEY=""
+
+# Optional: Brave Search API key for Tasky web-grounded answers (falls back to DuckDuckGo if unset)
+BRAVE_SEARCH_API_KEY=""

@@ -1,0 +1,44 @@
+name = "dayora"
+main = "worker/index.js"
+compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
+run_worker_first = [
+  "/healthz",
+  "/api/*",
+  "/app",
+  "/app/",
+  "/",
+  "/signin",
+  "/signup",
+  "/reset-password",
+  "/privacy",
+  "/terms"
+]
+
+[vars]
+AI_PROVIDER = "cloud"
+WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+GEMINI_MODEL = "gemini-2.5-flash"
+OPENAI_MODEL = "gpt-4o-mini"
+OLLAMA_ENABLED = "false"
+
+[ai]
+binding = "AI"
+
+# Short-lived (30m TTL) KV namespace for Tasky uploaded attachments across Worker isolates.
+[[kv_namespaces]]
+binding = "TASKY_ATTACHMENTS"
+id = "bd84c2f5856e48d7acf2cf895e73389a"
+
+# Keep secrets out of wrangler.toml.
+# For local development, copy .dev.vars.example to .dev.vars and fill in your values.
+# For deployed Workers, set secrets with:
+#   npx wrangler secret put SUPABASE_URL
+#   npx wrangler secret put SUPABASE_PUBLISHABLE_KEY
+#   npx wrangler secret put GEMINI_API_KEY   # or OPENAI_API_KEY / OPENROUTER_API_KEY / TASKY_API_KEY
+#   npx wrangler secret put BRAVE_SEARCH_API_KEY

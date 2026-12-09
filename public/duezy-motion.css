@@ -1,0 +1,1033 @@
+/* DAYORA Cohesive Motion System
+ * Inspired by Motion (motion.dev), React Bits (SpotlightCard, CountUp, BlurText, ClickSpark),
+ * Aceternity UI (CardHoverEffect sliding indicator, MovingBorder), and LottieFiles vector empty states.
+ */
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+}
+
+/* 1. Navigation & Sidebar: Aceternity-style sliding active pill & micro-interactions */
+#nav {
+  position: relative;
+}
+.nav-active-pill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--violet) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--violet) 24%, transparent);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--violet) 10%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.32s var(--ease-spring), height 0.24s var(--ease-spring), opacity 0.2s ease;
+  will-change: transform;
+}
+#nav button {
+  position: relative;
+  z-index: 1;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-spring);
+}
+#nav button.active {
+  background: transparent !important;
+}
+#nav button .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s var(--ease-bounce);
+}
+#nav button:hover .nav-icon,
+#nav button.active .nav-icon {
+  transform: scale(1.09);
+}
+#nav button:hover:not(.active) {
+  transform: translateX(2px);
+}
+
+/* 2. Hero MovingBorder + Text Reveal (Aceternity MovingBorder + React Bits BlurText) */
+.hero {
+  isolation: isolate;
+}
+.hero::before {
+  transition: transform 0.6s var(--ease-spring), opacity 0.4s ease;
+}
+.hero-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(from var(--hero-beam-angle, 0deg),
+    transparent 0deg 260deg,
+    rgba(255, 255, 255, 0.55) 310deg,
+    rgba(130, 236, 255, 0.72) 340deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  animation: duezy-beam-spin 7.5s linear infinite;
+}
+@property --hero-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --pct {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: true;
+}
+@property --pomo-pct {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: true;
+}
+@property --timer-pct {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: true;
+}
+.ring,
+.pomo-dial,
+.focus-timer-ring {
+  transition: --pct 0.7s var(--ease-spring), --pomo-pct 0.45s linear, --timer-pct 0.45s linear;
+}
+.hero-art {
+  animation: duezy-hero-sparkle 6s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes duezy-hero-sparkle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(0, -6px, 0) rotate(10deg) scale(1.06); }
+}
+@keyframes duezy-beam-spin {
+  to { --hero-beam-angle: 360deg; }
+}
+@keyframes duezy-text-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.duezy-page-enter .hero h1,
+.duezy-page-enter .page-heading h1 {
+  animation: duezy-text-reveal 0.34s var(--ease-spring) both;
+}
+.duezy-page-enter .hero p,
+.duezy-page-enter .page-heading p {
+  animation: duezy-text-reveal 0.4s 0.045s var(--ease-spring) both;
+}
+
+/* Interactive card icons & upward chart bars */
+.stat-icon,
+.subject-symbol,
+.tool-icon {
+  transition: transform 0.28s var(--ease-bounce), box-shadow 0.24s ease;
+}
+.stat:hover .stat-icon,
+.subject-card:hover .subject-symbol,
+.toolbox-tile:hover .tool-icon,
+.mini-subject:hover .subject-symbol {
+  transform: scale(1.1) rotate(-4deg);
+}
+.habit-check {
+  transition: transform 0.22s var(--ease-bounce), background-color 0.18s ease, border-color 0.18s ease;
+}
+.habit-check:hover {
+  transform: scale(1.1);
+}
+.habit-check.checked {
+  animation: duezy-check-spring 0.3s var(--ease-bounce) both;
+}
+@keyframes duezy-check-spring {
+  0% { transform: scale(0.75); }
+  65% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+.planner-weekday,
+.toolbox-tab {
+  transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+}
+.planner-weekday:hover,
+.toolbox-tab:hover {
+  transform: translateY(-1.5px);
+}
+.week-bar,
+.barcol {
+  transform-origin: bottom center;
+}
+.duezy-bar-grow {
+  animation: duezy-bar-rise 0.52s var(--ease-spring) both;
+}
+@keyframes duezy-bar-rise {
+  from { transform: scaleY(0.08); opacity: 0.35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* 3. Spotlight Card Hover & Assignment Card Micro-interactions (React Bits SpotlightCard) */
+.card {
+  position: relative;
+  transition: transform 0.24s var(--ease-spring), box-shadow 0.26s ease, border-color 0.24s ease;
+}
+.card.spotlight-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--neon-accent, var(--violet)) 11%, transparent),
+    transparent 72%);
+  transition: opacity 0.25s ease;
+}
+.card.spotlight-active > * {
+  position: relative;
+  z-index: 1;
+}
+.stat:hover,
+.subject-card:hover,
+.workload-card:hover,
+.toolbox-tile:hover,
+.mini-subject:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--violet) 38%, var(--line));
+}
+.taskrow,
+.table-row,
+.planner-task-row,
+.focus-item {
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.22s var(--ease-spring), opacity 0.22s ease;
+}
+.taskrow:hover,
+.table-row:hover,
+.planner-task-row:hover,
+.focus-item:hover {
+  background: color-mix(in srgb, var(--violet) 4.5%, transparent);
+}
+.is-new-item {
+  animation: duezy-new-highlight 1.1s var(--ease-spring) both;
+}
+@keyframes duezy-new-highlight {
+  0% {
+    background: color-mix(in srgb, var(--violet) 22%, transparent);
+    transform: translateY(6px) scale(0.99);
+    opacity: 0.4;
+  }
+  45% {
+    background: color-mix(in srgb, var(--violet) 12%, transparent);
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    background: transparent;
+  }
+}
+.is-exiting-row {
+  opacity: 0 !important;
+  transform: translateX(12px) scale(0.98) !important;
+  pointer-events: none;
+}
+
+/* Smooth expandable assignment details inside All Assignments table */
+.table-row-wrap {
+  border-bottom: 1px solid var(--line);
+}
+.table-row-wrap:last-child {
+  border-bottom: 0;
+}
+.table-row-wrap .table-row {
+  border-bottom: 0;
+}
+.row-expand-btn {
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  transition: transform 0.22s var(--ease-spring), color 0.18s ease, background-color 0.18s ease;
+}
+.row-expand-btn:hover {
+  color: var(--violet);
+  background: color-mix(in srgb, var(--violet) 10%, transparent);
+}
+.table-row-wrap.is-expanded .row-expand-btn {
+  transform: rotate(180deg);
+  color: var(--violet);
+}
+.row-expand-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.26s var(--ease-spring), opacity 0.2s ease;
+}
+.table-row-wrap.is-expanded .row-expand-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.row-expand-inner {
+  overflow: hidden;
+  padding: 0 14px;
+}
+.table-row-wrap.is-expanded .row-expand-inner {
+  padding: 0 14px 12px;
+}
+.row-expand-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--soft) 65%, transparent);
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--sub);
+}
+.row-expand-card p {
+  margin: 0;
+  flex: 1 1 240px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.row-expand-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* 4. Calendar & Deadline Animations */
+@keyframes duezy-cal-next {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes duezy-cal-prev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes duezy-cal-view {
+  from { opacity: 0; transform: scale(0.985) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.days.cal-slide-next { animation: duezy-cal-next 0.26s var(--ease-spring) both; }
+.days.cal-slide-prev { animation: duezy-cal-prev 0.26s var(--ease-spring) both; }
+.days.cal-view-switch { animation: duezy-cal-view 0.26s var(--ease-spring) both; }
+
+.day {
+  transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.day:hover {
+  transform: translateY(-1px);
+}
+.day.selected {
+  animation: duezy-day-pop 0.28s var(--ease-bounce) both;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--violet) 45%, transparent),
+    0 6px 16px color-mix(in srgb, var(--violet) 12%, transparent);
+}
+@keyframes duezy-day-pop {
+  0% { transform: scale(0.94); }
+  65% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+.urgency-pill {
+  position: relative;
+}
+.urgency-pill:not(.attention):not(.upcoming) {
+  animation: duezy-urgent-pulse 2.4s ease-in-out infinite;
+}
+@keyframes duezy-urgent-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 35%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 0%, transparent); }
+}
+
+/* 5. Task Completion, Progress Bars & React Bits ClickSpark */
+.bar i,
+.widget-progress i {
+  transition: width 0.65s var(--ease-spring);
+}
+.week-bar,
+.barcol {
+  transition: height 0.55s var(--ease-spring);
+}
+.focus-check {
+  transition: transform 0.2s var(--ease-bounce), border-color 0.2s ease, background-color 0.2s ease;
+}
+.focus-check:hover {
+  transform: scale(1.08);
+}
+.duezy-spark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+.duezy-spark {
+  position: fixed;
+  width: 2px;
+  height: 9px;
+  border-radius: 99px;
+  transform-origin: center bottom;
+  pointer-events: none;
+  animation: duezy-spark-burst 0.48s var(--ease-spring) forwards;
+}
+@keyframes duezy-spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--ang)) translateY(2px) scaleY(0.5);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) rotate(var(--ang)) translateY(-20px) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--ang)) translateY(-30px) scaleY(0.35);
+  }
+}
+
+/* 6. Buttons, Modals, Profile Menu, Popovers & Toasts */
+.primary,
+.secondary,
+.textbutton,
+.quick-filter,
+.toolbox-tile,
+.theme-preset-card,
+.iconbtn,
+.theme-toggle {
+  transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease, color 0.18s ease;
+}
+.primary:hover,
+.secondary:hover,
+.quick-filter:hover {
+  transform: translateY(-1px);
+}
+.primary:active,
+.secondary:active,
+.textbutton:active,
+.quick-filter:active,
+.toolbox-tile:active,
+.theme-preset-card:active,
+.iconbtn:active {
+  transform: scale(0.965);
+}
+.modal-back {
+  transition: opacity 0.16s ease;
+}
+.modal {
+  animation: duezy-modal-in 0.24s var(--ease-spring) both;
+}
+.modal-back.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+.modal-back.is-closing .modal {
+  animation: duezy-modal-out 0.16s ease forwards;
+}
+@keyframes duezy-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes duezy-modal-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+.profile-menu:not([hidden]),
+.popover {
+  animation: duezy-popover-in 0.2s var(--ease-spring) both;
+  transform-origin: bottom left;
+}
+.popover {
+  transform-origin: top right;
+}
+@keyframes duezy-popover-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* 7. Lottie-Inspired Animated Vector Empty States */
+.duezy-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 28px 16px;
+}
+.duezy-empty-state.compact {
+  padding: 18px 10px;
+}
+.duezy-lottie-wrap {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 2px;
+}
+.duezy-empty-state.compact .duezy-lottie-wrap {
+  width: 58px;
+  height: 58px;
+}
+.duezy-lottie-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.duezy-lottie-float {
+  animation: duezy-lottie-bob 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+.duezy-lottie-pulse {
+  animation: duezy-lottie-pulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+.duezy-lottie-draw {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: duezy-lottie-stroke 1.1s 0.15s var(--ease-spring) forwards;
+}
+.duezy-lottie-ring {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 84;
+  transform-origin: center;
+  animation: duezy-lottie-ring 4.2s ease-in-out infinite;
+}
+@keyframes duezy-lottie-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes duezy-lottie-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+@keyframes duezy-lottie-stroke {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes duezy-lottie-ring {
+  0%, 100% { stroke-dashoffset: 92; transform: rotate(0deg); }
+  50% { stroke-dashoffset: 44; transform: rotate(16deg); }
+}
+.duezy-empty-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.duezy-empty-sub {
+  font-size: 11px;
+  color: var(--sub);
+  max-width: 300px;
+  line-height: 1.45;
+}
+
+/* 8. ReactDrops Selected Effects: Topographic Flow, Chromatic Button, Liquid Glass Logo, Bubble UI */
+
+/* 8a. Topographic Flow (Hero & Focus Mode calm contour canvas) */
+.rd-topo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0.9;
+}
+/* 8b. Chromatic Button (Selectively applied to primary hero & focus CTAs) */
+.rd-chromatic-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+.rd-chromatic-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    110px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(88, 240, 255, 0.92),
+    rgba(162, 116, 255, 0.86) 44%,
+    rgba(255, 118, 198, 0.72) 76%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.24s ease;
+}
+.rd-chromatic-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    120px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(110, 245, 255, 0.22),
+    rgba(165, 120, 255, 0.14) 48%,
+    transparent 76%
+  );
+  transition: opacity 0.24s ease;
+}
+.rd-chromatic-btn:hover::before,
+.rd-chromatic-btn:focus-visible::before,
+.rd-chromatic-btn:hover::after,
+.rd-chromatic-btn:focus-visible::after {
+  opacity: 1;
+}
+.rd-chromatic-btn:hover {
+  box-shadow:
+    -2px 0 12px rgba(72, 230, 255, 0.28),
+    2px 0 12px rgba(196, 108, 255, 0.28),
+    0 8px 22px rgba(34, 48, 120, 0.24);
+}
+
+/* 8c. Liquid Glass Logo (Sidebar .brandmark droplet-to-glass dispersion settle) */
+.brandmark.rd-liquid-logo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.34s var(--ease-bounce), border-radius 0.34s var(--ease-spring), box-shadow 0.34s ease;
+}
+.brandmark.rd-liquid-logo.is-intro {
+  animation: rd-liquid-drop 0.92s var(--ease-spring) both;
+}
+.brandmark.rd-liquid-logo::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(125deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.65) 47%,
+    rgba(128, 244, 255, 0.38) 54%,
+    transparent 70%);
+  transform: translateX(-120%) rotate(12deg);
+  pointer-events: none;
+  z-index: 2;
+}
+.brandmark.rd-liquid-logo.is-intro::before {
+  animation: rd-liquid-glint 0.95s 0.12s var(--ease-spring) both;
+}
+.brand:hover .brandmark.rd-liquid-logo {
+  transform: scale(1.06) rotate(-2deg);
+  border-radius: 14px 10px 14px 12px;
+}
+.brand:hover .brandmark.rd-liquid-logo::before {
+  animation: rd-liquid-glint 0.68s var(--ease-spring) both;
+}
+@keyframes rd-liquid-drop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.76) translateY(-6px);
+    border-radius: 50% 50% 42% 58% / 58% 44% 56% 42%;
+    box-shadow: 0 0 0 4px rgba(102, 232, 255, 0.26), 0 0 18px rgba(155, 91, 240, 0.42);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.07) translateY(1px);
+    border-radius: 15px 11px 13px 12px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45) inset, 0 8px 20px rgba(98, 122, 240, 0.36);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-radius: 11px;
+  }
+}
+@keyframes rd-liquid-glint {
+  0% { transform: translateX(-115%) rotate(12deg); opacity: 0.85; }
+  100% { transform: translateX(115%) rotate(12deg); opacity: 0; }
+}
+
+/* 8d. Bubble UI (Elastic pill groups for segmented controls & quick filters) */
+.rd-bubble-group {
+  position: relative;
+  isolation: isolate;
+}
+.rd-bubble-btn {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.28s var(--ease-bounce), color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease !important;
+}
+.rd-bubble-btn:hover {
+  transform: translateY(-1px) scale(1.035);
+}
+.rd-bubble-btn:active {
+  transform: scale(0.93, 1.04) !important;
+}
+.rd-bubble-btn.active,
+.rd-bubble-btn.active-view {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 12px color-mix(in srgb, var(--violet) 22%, transparent);
+}
+.rd-bubble-pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(20, 30, 65, 0.14);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.34s var(--ease-bounce), width 0.26s var(--ease-spring), opacity 0.16s ease;
+}
+body.dark .rd-bubble-pill {
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(241, 247, 252, 0.12), 0 2px 10px rgba(2, 6, 14, 0.32);
+}
+.pomo-mode.rd-bubble-group button.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 8e. Depth Field (Student Toolbox 3D Z-depth backdrop) */
+.rd-depth-host {
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.rd-depth-host > :not(.rd-depth-canvas) {
+  position: relative;
+  z-index: 2;
+}
+.rd-depth-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+/* 8g. Fluid Typing (ZYRA AI welcome tagline liquid caret ripples) */
+.rd-fluid-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 6px 14px;
+  margin-top: 2px;
+  border-radius: 999px;
+  overflow: visible;
+}
+.rd-fluid-canvas {
+  position: absolute;
+  inset: -14px -26px;
+  width: calc(100% + 52px);
+  height: calc(100% + 28px);
+  pointer-events: none;
+  z-index: 0;
+}
+.rd-fluid-text {
+  position: relative;
+  z-index: 1;
+}
+.rd-fluid-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background: var(--violet);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--violet) 65%, transparent);
+  animation: rd-caret-blink 0.9s ease-in-out infinite;
+}
+.rd-fluid-caret.is-done {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.35s ease;
+}
+@keyframes rd-caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* 8h. Shape Physics (Isolated inside Progress & Analytics Achievement Gallery) */
+.rd-physics-stage {
+  position: relative;
+  margin-top: 14px;
+  height: 92px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--soft) 45%, transparent),
+    color-mix(in srgb, var(--violet) 6%, var(--soft)));
+  overflow: hidden;
+  user-select: none;
+}
+.rd-physics-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.rd-physics-caption {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--sub);
+  pointer-events: none;
+}
+
+/* 8i. Showcase Pointer (On-demand interactive onboarding tour — never permanent) */
+.rd-showcase-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  pointer-events: none;
+}
+.rd-showcase-highlight {
+  position: fixed;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--accent) 82%, var(--accent-hover));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent) 26%, transparent);
+  transition: left 0.48s var(--ease-spring), top 0.48s var(--ease-spring), width 0.48s var(--ease-spring), height 0.48s var(--ease-spring), opacity 0.24s ease;
+  opacity: 0;
+}
+.rd-showcase-pointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  transform: translate3d(50vw, 50vh, 0);
+  transition: transform 0.62s var(--ease-spring), opacity 0.24s ease;
+  opacity: 0;
+  will-change: transform;
+}
+.rd-showcase-pointer.is-clicking svg {
+  transform: scale(0.84);
+}
+.rd-showcase-pointer svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 4px 10px rgba(15, 22, 54, 0.35));
+  transition: transform 0.16s var(--ease-bounce);
+}
+.rd-showcase-badge {
+  margin-top: 14px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.rd-showcase-ripple {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-hover);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+.rd-showcase-ripple.is-pop {
+  animation: rd-showcase-pop 0.55s var(--ease-spring) forwards;
+}
+@keyframes rd-showcase-pop {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+}
+.rd-showcase-card {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(360px, calc(100vw - 28px));
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--violet) 36%, var(--line));
+  box-shadow: 0 18px 48px rgba(10, 18, 42, 0.28);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: duezy-modal-in 0.26s var(--ease-spring) both;
+}
+.rd-showcase-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--violet);
+  letter-spacing: 0.05em;
+}
+.rd-showcase-card strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.rd-showcase-card p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--sub);
+  line-height: 1.45;
+}
+.rd-showcase-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* 9. Accessibility: Respect prefers-reduced-motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-chromatic-btn::before,
+  .rd-chromatic-btn::after,
+  .brandmark.rd-liquid-logo,
+  .brandmark.rd-liquid-logo::before,
+  .rd-bubble-btn,
+  .rd-bubble-pill,
+  .rd-fluid-caret,
+  .rd-showcase-highlight,
+  .rd-showcase-pointer,
+  .rd-showcase-ripple,
+  .rd-showcase-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rd-fluid-caret {
+    display: none;
+  }
+  .brand:hover .brandmark.rd-liquid-logo,
+  .rd-bubble-btn:hover,
+  .rd-bubble-btn:active,
+  .stat:hover .stat-icon,
+  .subject-card:hover .subject-symbol,
+  .toolbox-tile:hover .tool-icon,
+  .mini-subject:hover .subject-symbol {
+    transform: none !important;
+  }
+  .ring,
+  .pomo-dial,
+  .focus-timer-ring,
+  .hero-art,
+  .stat-icon,
+  .subject-symbol,
+  .tool-icon,
+  .habit-check,
+  .habit-check.checked,
+  .planner-weekday,
+  .toolbox-tab,
+  .duezy-bar-grow,
+  .nav-active-pill,
+  #nav button,
+  #nav button .nav-icon,
+  .hero-beam,
+  .duezy-page-enter .hero h1,
+  .duezy-page-enter .page-heading h1,
+  .duezy-page-enter .hero p,
+  .duezy-page-enter .page-heading p,
+  .card,
+  .card.spotlight-active::after,
+  .taskrow,
+  .table-row,
+  .planner-task-row,
+  .focus-item,
+  .is-new-item,
+  .row-expand-btn,
+  .row-expand-panel,
+  .days.cal-slide-next,
+  .days.cal-slide-prev,
+  .days.cal-view-switch,
+  .day,
+  .day.selected,
+  .urgency-pill,
+  .bar i,
+  .widget-progress i,
+  .week-bar,
+  .barcol,
+  .focus-check,
+  .duezy-spark,
+  .primary,
+  .secondary,
+  .textbutton,
+  .quick-filter,
+  .toolbox-tile,
+  .theme-preset-card,
+  .iconbtn,
+  .theme-toggle,
+  .modal,
+  .modal-back,
+  .profile-menu,
+  .popover,
+  .duezy-lottie-float,
+  .duezy-lottie-pulse,
+  .duezy-lottie-draw,
+  .duezy-lottie-ring,
+  .focus-aurora,
+  .focus-ambient-glow,
+  .focus-orb-halo,
+  .focus-breath-ring,
+  .focus-ring-dot,
+  .focus-svg-prog,
+  .focus-timer-ring,
+  .focus-timer-caption::before,
+  .focus-complete-badge,
+  .focus-complete-ring,
+  .focus-complete-check,
+  .focus-track-card,
+  .focus-eq i {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+  .focus-complete-ring,
+  .focus-complete-check {
+    stroke-dashoffset: 0 !important;
+  }
+  .duezy-lottie-draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .hero-beam {
+    display: none;
+  }
+  .duezy-spark-layer {
+    display: none;
+  }
+}

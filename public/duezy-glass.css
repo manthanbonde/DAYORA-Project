@@ -1,0 +1,144 @@
+/* DAYORA Unified Liquid Glass System — Fresh Ivory & Ocean Blue (Light) / Midnight Navy & Electric Teal (Dark) */
+:root {
+  --glass-bg: color-mix(in srgb, var(--panel) 94%, #F8FAFC 6%);
+  --glass-bg-elevated: #FFFFFF;
+  --glass-bg-subtle: var(--input-bg);
+  --glass-border: var(--line);
+  --glass-border-hover: color-mix(in srgb, var(--accent) 48%, var(--line));
+  --glass-specular: rgba(255, 255, 255, 0.92);
+  --glass-sheen: linear-gradient(138deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(40, 127, 163, 0.04) 100%);
+  --glass-shadow: 0 6px 22px rgba(23, 43, 58, 0.06), 0 1px 3px rgba(23, 43, 58, 0.04), inset 0 1px 0 var(--glass-specular);
+  --glass-shadow-hover: 0 12px 30px rgba(23, 43, 58, 0.1), 0 2px 6px rgba(23, 43, 58, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --glass-blur: blur(14px) saturate(130%);
+  --glass-recessed: inset 0 1px 2px rgba(23, 43, 58, 0.04);
+}
+
+body.dark {
+  --glass-bg: color-mix(in srgb, var(--panel) 92%, #090F1A 8%);
+  --glass-bg-elevated: var(--elevated);
+  --glass-bg-subtle: var(--input-bg);
+  --glass-border: var(--line);
+  --glass-border-hover: color-mix(in srgb, var(--accent) 56%, var(--line));
+  --glass-specular: rgba(241, 247, 252, 0.09);
+  --glass-sheen: linear-gradient(138deg, rgba(241, 247, 252, 0.055) 0%, rgba(241, 247, 252, 0.01) 52%, rgba(53, 184, 200, 0.05) 100%);
+  --glass-shadow: 0 14px 36px rgba(2, 6, 14, 0.42), inset 0 1px 0 var(--glass-specular);
+  --glass-shadow-hover: 0 20px 44px rgba(2, 6, 14, 0.56), inset 0 1px 0 rgba(241, 247, 252, 0.14);
+  --glass-recessed: inset 0 1px 3px rgba(2, 6, 14, 0.35);
+}
+
+.sidebar {
+  background: var(--glass-sheen), var(--sidebar-bg) !important;
+  border-right: 1px solid var(--glass-border) !important;
+}
+
+.topbar {
+  background: var(--glass-sheen), color-mix(in srgb, var(--secondary) 92%, transparent) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.card,
+.widget-card,
+.stat,
+.workload-card,
+.mini-subject,
+.subject-card,
+.toolbox-tile,
+.planner-stat,
+.achievement,
+.cal,
+.table,
+.aura-layout {
+  background: var(--glass-sheen), var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.card:hover,
+.stat:hover,
+.workload-card:hover,
+.mini-subject:hover,
+.subject-card:hover,
+.toolbox-tile:hover {
+  border-color: var(--glass-border-hover) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+.modal-back {
+  background: rgba(23, 43, 58, 0.28) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+body.dark .modal-back {
+  background: rgba(9, 15, 26, 0.56) !important;
+}
+
+.modal,
+.profile-menu,
+.popover,
+.timer-completion-notice {
+  background: var(--glass-bg-elevated) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+.toast {
+  background: var(--elevated) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--glass-border-hover) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+.search,
+.aura-history-search,
+.tool-search,
+.command-query,
+.field input,
+.field textarea,
+.field select,
+.toolbar select,
+.focus-duration select,
+.setting-row input[type='text'],
+.setting-row input[type='email'],
+.grade-row input,
+.exam-topic-add input,
+.exam-topic-add select {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-recessed);
+}
+
+.search:focus-within,
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.toolbar select:focus,
+.command-query:focus,
+.tool-search:focus,
+.aura-history-search:focus,
+.focus-duration select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}
+
+.secondary,
+.toolbar button,
+.quick-filter,
+.widget-more,
+.theme-toggle,
+.iconbtn,
+.toolbox-tab {
+  background: var(--panel) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.quick-filter.active,
+.toolbox-tab.active {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-hover) !important;
+}
