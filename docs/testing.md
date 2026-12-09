@@ -47,3 +47,7 @@ Verified after deployment (`Version ID: 83337f5d-8a01-4fd3-bff1-bfe2e029532e`):
 - `GET /sw.js`: `200 text/javascript`
 - `GET /assets/brand/dayora-logo.png`, `dayora-favicon.png`, `dayora-apple-touch-icon.png`, `dayora-icon-192.png`, `dayora-icon-512.png`: `200 image/png`
 - `GET /api/tasky/status`: `200` (`{"status":"cloud","label":"Cloud AI — Workers AI","model":"@cf/google/gemma-4-26b-a4b-it","mode":"cloud"}`)
+
+---
+
+**Related Docs:** [README.md](../README.md) · [flow.md](flow.md) · [projectAnalysis.md](projectAnalysis.md)

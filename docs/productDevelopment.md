@@ -4,6 +4,17 @@
 
 ---
 
+## Migration & Evolution Summary
+
+| Phase | Milestone | Key Outcomes |
+| :--- | :--- | :--- |
+| **Phase 1–2** | Cloudflare Workers & Tasky Streaming | Static assets on `env.ASSETS`, SSE `/api/tasky`, web search grounding, local Ollama preserved |
+| **Phase 3–4** | File Uploads & Zyra Compatibility | `/api/tasky/upload` + `TASKY_ATTACHMENTS` KV (30m TTL), `/api/zyra`, `/api/auth/config` |
+| **Phase 5** | Production AI & PDF/OCR Repair | Workers AI (`@cf/google/gemma-4-26b-a4b-it`), browser `pdfjs-dist` + `tesseract.js`, EOF stream handling |
+| **UX & Branding** | Bubble UI, Focus Fix, Knowledge & PWA | Assignments/Subjects Bubble UI, Focus custom timer fix, 10 `docs/dayora/` guides, PWA install, official emblem |
+
+---
+
 ## Phase 1–2: Cloudflare Workers & Tasky Streaming
 - Migrated static hosting (`public/`) and core API routing to [worker/index.js](../worker/index.js) configured via [wrangler.toml](../wrangler.toml).
 - Implemented `/api/tasky` SSE streaming (`status`, `delta`, `sources`, `action`, `done`, `error`) and web search grounding ([worker/web-search.js](../worker/web-search.js)) while keeping local Ollama (`qwen2.5:7b`) active in [server.mjs](../server.mjs).
@@ -29,4 +40,9 @@
   - Improved Tasky typing smoothness (removed height transition jitter, added draft persistence, IME composition guard, and mobile `16px` font sizing).
 
 ## Product Development Evidence
-- Visual verification captures are organized in [documentation/screenshots/](../documentation/screenshots/) and indexed in [documentation/README.md](../documentation/README.md).
+- Latest verified visual captures are organized in [documentation/screenshots/](../documentation/screenshots/) and indexed in [documentation/README.md](../documentation/README.md).
+- Original project wireframe is preserved in [DAYORA Wireframe.pdf](../DAYORA%20Wireframe.pdf).
+
+---
+
+**Related Docs:** [README.md](../README.md) · [Features.md](Features.md) · [testing.md](testing.md)

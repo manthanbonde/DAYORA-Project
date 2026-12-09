@@ -4,6 +4,20 @@
 
 ---
 
+## Module Summary
+
+| Area | Highlight | In-App User Guide |
+| :--- | :--- | :--- |
+| **Landing & Auth** | Cosmic starfield, Supabase email/password auth, protected `/app` route | [authentication-guide.md](dayora/authentication-guide.md) |
+| **Dashboard** | Customizable 10-widget grid, workload counters, global search | [dashboard-guide.md](dayora/dashboard-guide.md) |
+| **Subjects** | Bubble UI, empty-state start, icon/color pickers, safe reassignment | [subjects-guide.md](dayora/subjects-guide.md) |
+| **Assignments** | Bubble UI, `+` create modal, edit/complete/delete bubbles, filters | [assignments-guide.md](dayora/assignments-guide.md) |
+| **Focus Studio** | Independent custom timers, auto Break→Focus return, 6 ambient tracks | [focus-studio-guide.md](dayora/focus-studio-guide.md) |
+| **Tasky AI** | Streaming tutor, KaTeX + code highlighting, PDF/OCR, web search | [tasky-ai-guide.md](dayora/tasky-ai-guide.md) |
+| **Settings & PWA** | Light/Dark theme, JSON backup, Desktop & Mobile PWA install cards | [settings-guide.md](dayora/settings-guide.md) |
+
+---
+
 ## 1. Public Landing & Legal Experience
 - **Hero & Starfield:** Interactive `GravityStarsBackground` canvas with electric-blue highlights and clear **Get Started** (`/signup`) and **Sign In** (`/signin`) CTAs ([src/pages/LandingPage.tsx](../src/pages/LandingPage.tsx)).
 - **Smooth Page Transitions:** `AnimatePresence` opacity/scale fade transitions (`280ms`, respecting `prefers-reduced-motion`) between `/`, `/signin`, `/signup`, `/reset-password`, `/privacy`, and `/terms` ([src/App.tsx](../src/App.tsx)).
@@ -35,9 +49,10 @@
 - **Automatic & Manual Mode Switching:** Completing a break automatically returns to Focus mode with `"Break completed — back to focus"` notification and timer reset; manual Focus ↔ Break switching works at any time.
 - **Built-in Focus Audio:** 6 bundled `.m4a` ambient tracks (`deep-focus`, `forest-morning`, `gentle-rain`, `lofi-study`, `ocean-calm`, `piano-flow`) with a live canvas visualizer ([src/focus/MusicVisualizerCanvas.tsx](../src/focus/MusicVisualizerCanvas.tsx)).
 
-## 7. Study Planner, Calendar & Student Toolbox
+## 7. Study Planner, Calendar, Progress & Student Toolbox
 - **Study Planner:** Daily study blocks with time, subject, duration, completion toggles, and a weekly activity indicator strip.
 - **Calendar:** Month and Day views highlighting assignment due dates.
+- **Progress & Analytics:** Completion percentage, completed assignments counter, weekly focus time, and per-subject progress bars.
 - **Student Toolbox:** Multi-tab workspace for academic notes, saved study resources, grade rows, and a calculator.
 
 ## 8. Tasky AI & Document Intelligence
@@ -51,3 +66,7 @@
 - **Theme & Audio:** Light/Dark mode toggle, deadline reminders, browser notifications, timer chime, and optional UI sound cues.
 - **Data Portability:** One-click JSON export (`exportBackup()`).
 - **Universal PWA Installation:** Always-visible **Install DAYORA on Desktop** and **Install DAYORA on Mobile** cards with OS/browser detection (`beforeinstallprompt` button on Chrome/Edge/Android, `Open Installation Instructions` for macOS Safari `File → Add to Dock…`, `How to Install` for iOS Safari `Share → Add to Home Screen`, and standalone `Installed` detection).
+
+---
+
+**Related Docs:** [README.md](../README.md) · [design.md](design.md) · [flow.md](flow.md) · [testing.md](testing.md)

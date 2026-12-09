@@ -6,11 +6,14 @@
 
 ## 1. Dual-Runtime Parity (`worker/index.js` vs `server.mjs`)
 
-DAYORA maintains parity between:
-- **Production Edge Runtime ([worker/index.js](../worker/index.js)):** Runs on Cloudflare Workers Free, using `env.AI` (`@cf/google/gemma-4-26b-a4b-it`), `env.TASKY_ATTACHMENTS` (KV), and `env.ASSETS` (static assets). No Node.js `fs` or `child_process` APIs are used inside `worker/`.
-- **Local Node.js Runtime ([server.mjs](../server.mjs)):** Runs on `0.0.0.0:3000`, preloading and Brotli/Gzip-compressing static files in memory and routing `/api/tasky` to local Ollama (`qwen2.5:7b` at `http://127.0.0.1:11434`) with optional cloud fallback keys.
+| Dimension | Production ([worker/index.js](../worker/index.js)) | Local Development ([server.mjs](../server.mjs)) |
+| :--- | :--- | :--- |
+| **Runtime** | Cloudflare Workers Free | Node.js HTTP Server (`0.0.0.0:3000`) |
+| **Primary AI** | Workers AI (`@cf/google/gemma-4-26b-a4b-it`) | Ollama (`qwen2.5:7b` at `127.0.0.1:11434`) |
+| **Attachment Store** | Cloudflare KV (`TASKY_ATTACHMENTS`, 30m TTL) | In-memory `Map` with TTL cleanup |
+| **Static Delivery** | `env.ASSETS` binding | Preloaded Brotli/Gzip in-memory cache |
 
-**Tradeoff:** Keeping the `/api/*` JSON/SSE contracts identical lets frontend code in [public/app.html](../public/app.html) and [src/tasky/](../src/tasky/) run unchanged in both environments, at the cost of maintaining two backend entrypoints.
+**Tradeoff:** Keeping the `/api/*` JSON/SSE contracts identical lets frontend code in [public/app.html](../public/app.html) and [src/tasky/](../src/tasky/) run unchanged in both environments, at the cost of maintaining two backend entrypoints without Node-only APIs (`fs`, `child_process`) inside `worker/`.
 
 ## 2. Client-First PDF & OCR Architecture
 
@@ -30,5 +33,9 @@ Running Tesseract OCR inside a Cloudflare Worker Free isolate exceeds memory and
 ## 5. Identified Gaps & Future Opportunities
 
 - **Multi-Device Sync:** Migrating `taskflow.*` `localStorage` buckets to Supabase Postgres with Row-Level Security would enable cross-device sync (currently browser-local).
-- **Automated CI Workflow:** Adding a GitHub Actions pipeline (once a GitHub remote is linked — **NEEDS INFO**) to run `tsc --noEmit`, `npm run build`, and the 8 Node test suites on every push.
+- **Automated CI Workflow:** Adding a GitHub Actions pipeline to [`manthanbonde/DAYORA-Project`](https://github.com/manthanbonde/DAYORA-Project) to run `tsc --noEmit`, `npm run build`, and the 8 Node test suites on every push.
 - **Google OAuth:** Currently disabled by choice; `googleEnabled` is exposed cleanly in `/api/auth/config` if re-enabled later in Supabase Dashboard.
+
+---
+
+**Related Docs:** [README.md](../README.md) · [design.md](design.md) · [flow.md](flow.md) · [testing.md](testing.md)
